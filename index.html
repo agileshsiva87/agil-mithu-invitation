@@ -3,51 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Miruthula & Agileshwaran — Wedding Invitation</title>
+  <title>Agileshwaran & Miruthula — Wedding Invitation</title>
 
-  <!-- Google Fonts: Luxury Editorial, Script, & Serif Stacks -->
+  <!-- Google Fonts: Editorial, Script, Serif, & Tamil Calligraphy -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 
-  <!-- GSAP Animation Engine -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <!-- Canvas Confetti Engine for Revealing Burst -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <!-- Deferred Non-Blocking Animation Engines -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js" defer></script>
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     :root {
-      --sage-deep: #475843;
-      --sage-main: #61775d;
-      --sage-light: #7b9177;
-      --gold-dark: #826336;
+      --sage-deep: #3d4d3a;
+      --sage-main: #5d7359;
       --gold-rich: #c5a470;
-      --gold-bright: #f5e4bd;
       --gold-gradient: linear-gradient(135deg, #382c20 0%, #7d5e3f 38%, #b9925e 72%, #4f3a28 100%);
-      --foil-gold: linear-gradient(135deg, #e3c996 0%, #fff6e0 35%, #c8a36c 65%, #8f6c38 100%);
+      --foil-gold: linear-gradient(135deg, #e6ce9c 0%, #fff7e3 35%, #c59e65 68%, #856332 100%);
       --card-cream: #faf5ee;
       --text-dark: #2c221a;
       --text-muted: #75675a;
       --btn-green: #485c43;
 
-      /* Typography */
-      --font-headline: "Playfair Display", "Cormorant Garamond", Georgia, serif;
-      --font-script: "Alex Brush", "Great Vibes", cursive;
-      --font-caps: "Cinzel", "Palatino Linotype", serif;
+      --font-headline: "Playfair Display", Georgia, serif;
+      --font-script: "Alex Brush", cursive;
+      --font-caps: "Cinzel", serif;
       --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    html {
-      width: 100%;
-      min-height: 100%;
-      background: #dfd7cc;
-      overflow-x: hidden;
-      overflow-y: hidden;
-    }
-
-    body {
+    html, body {
       width: 100%;
       min-height: 100%;
       background: #dfd7cc;
@@ -55,10 +42,9 @@
       color: var(--text-dark);
       display: flex;
       justify-content: center;
-      padding: 0;
-      margin: 0;
-      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      overflow-y: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     html.unzipped-page, body.unzipped-page {
@@ -71,7 +57,7 @@
       height: 100vh;
       background: var(--card-cream);
       position: relative;
-      box-shadow: 0 18px 50px rgba(0,0,0,0.28);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.28);
       overflow: hidden;
     }
 
@@ -81,21 +67,39 @@
       overflow: visible;
     }
 
+    /* Ambient Floating Gold Dust Canvas */
+    #ambient-dust {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    #ambient-dust.active {
+      opacity: 0.7;
+    }
+
     /* =========================================
-       PAGE 1: SAGE EMBOSSED ZIPPER COVER
+       PAGE 1: SILK & BRASS ZIPPER COVER
        ========================================= */
     #page-zipper {
       position: fixed;
       top: 0;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0);
       width: 100%;
       max-width: 440px;
       height: 100%;
       z-index: 100;
       overflow: hidden;
       pointer-events: auto;
-      background: transparent;
     }
 
     .curtain-left, .curtain-right {
@@ -105,37 +109,46 @@
       height: 100%;
       background-color: var(--sage-main);
       background-image: 
-        radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.18) 0%, transparent 70%),
-        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08) 12%, transparent 13%),
-        radial-gradient(circle at 0% 0%, rgba(0,0,0,0.09) 15%, transparent 16%),
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 6px);
-      background-size: 100% 100%, 30px 30px, 30px 30px, 8px 8px;
-      box-shadow: inset 0 0 60px rgba(0,0,0,0.3);
+        radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.22) 0%, rgba(0,0,0,0.18) 85%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.07) 10%, transparent 11%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 4px);
+      background-size: 100% 100%, 28px 28px, 6px 6px;
       z-index: 5;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
     .curtain-left {
       left: 0;
-      border-right: 2px solid #dfc79b;
+      border-right: 2px solid #e3cb9e;
+      box-shadow: inset -12px 0 28px rgba(0,0,0,0.22), 6px 0 20px rgba(0,0,0,0.35);
+      transform-origin: top left;
     }
 
     .curtain-right {
       right: 0;
-      border-left: 2px solid #dfc79b;
+      border-left: 2px solid #e3cb9e;
+      box-shadow: inset 12px 0 28px rgba(0,0,0,0.22), -6px 0 20px rgba(0,0,0,0.35);
+      transform-origin: top right;
     }
+
+    .curtain-left::after, .curtain-right::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      border-left: 1px dashed rgba(245, 228, 189, 0.45);
+    }
+    .curtain-left::after { right: 12px; }
+    .curtain-right::after { left: 12px; }
 
     .teeth-left, .teeth-right {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 8px;
-      background: repeating-linear-gradient(
-        to bottom,
-        #fff5de 0px,
-        #fff5de 3px,
-        #826336 3px,
-        #826336 7px
-      );
+      width: 7px;
+      background: repeating-linear-gradient(to bottom, #fff6e2 0px, #d9b579 2px, #705329 3px, #473419 6px);
       z-index: 6;
     }
     .teeth-left { right: -1px; }
@@ -143,28 +156,29 @@
 
     .zipper-closed-teeth {
       position: absolute;
+      top: 0;
       bottom: 0;
       width: 14px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 25%, 0);
       background: repeating-linear-gradient(
         to bottom,
-        #fff5de 0px,
-        #fff5de 2px,
-        #c89f64 3px,
-        #795f3b 4px,
-        #795f3b 6px,
-        #fff5de 7px
+        #fff7e5 0px,
+        #e0be84 2px,
+        #8c6b3a 3px,
+        #523d1e 5px,
+        #fff7e5 6px
       );
-      box-shadow: 0 0 10px rgba(0,0,0,0.35);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.45);
       z-index: 6;
+      will-change: transform;
     }
 
     .zipper-runner {
       position: absolute;
-      top: 25%;
+      top: 0;
       left: 50%;
-      transform: translate(-50%, 0);
+      transform: translate3d(-50%, 25vh, 0);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -172,13 +186,11 @@
       z-index: 20;
       user-select: none;
       touch-action: none;
+      will-change: transform;
     }
 
-    .zipper-runner:active {
-      cursor: grabbing;
-    }
+    .zipper-runner:active { cursor: grabbing; }
 
-    /* CLEAN, PURE ROUND MEDALLION */
     .zipper-round-wrap {
       position: relative;
       width: 162px;
@@ -186,13 +198,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 14px 28px rgba(0,0,0,0.38));
+      filter: drop-shadow(0 16px 26px rgba(0,0,0,0.42));
+      transition: transform 0.2s ease;
+    }
+
+    .zipper-runner:active .zipper-round-wrap {
+      transform: scale(0.97);
     }
 
     .round-svg-bg {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
@@ -222,7 +238,6 @@
       letter-spacing: 4px;
       color: #38291c;
       line-height: 1.1;
-      text-shadow: 0 1px 0 rgba(255,255,255,0.85);
     }
 
     .medallion-sub {
@@ -241,8 +256,8 @@
       background: var(--foil-gold);
       border-radius: 4px;
       margin-top: -4px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
-      border: 1px solid #7d5e35;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.42), inset 0 1px 1px rgba(255,255,255,0.9);
+      border: 1px solid #6e522c;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -252,9 +267,9 @@
     .slider-tab-ring {
       width: 8px;
       height: 8px;
-      background: #475843;
+      background: #3d4d3a;
       border-radius: 50%;
-      box-shadow: inset 0 1px 2px rgba(0,0,0,0.7);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
     }
 
     .slider-pull-charm {
@@ -263,47 +278,46 @@
       background: var(--foil-gold);
       border-radius: 8px 8px 14px 14px;
       margin-top: -2px;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.8);
-      border: 1px solid #82663d;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.45), inset 0 1px 2px rgba(255,255,255,0.85);
+      border: 1px solid #755a34;
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       animation: pendantSway 3s ease-in-out infinite;
       transform-origin: top center;
+      will-change: transform;
     }
 
     .slider-pull-charm::before {
       content: "";
       width: 10px;
       height: 22px;
-      background: rgba(0,0,0,0.24);
+      background: rgba(0,0,0,0.26);
       border-radius: 4px;
       margin-top: 8px;
-      box-shadow: inset 0 1.5px 3px rgba(0,0,0,0.6);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
     }
 
     .slider-pull-charm::after {
       content: "";
       width: 14px;
       height: 3px;
-      background: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.65);
       border-radius: 2px;
       margin-top: 6px;
     }
 
     @keyframes pendantSway {
       0%, 100% { transform: rotate(0deg); }
-      30% { transform: rotate(4deg); }
-      70% { transform: rotate(-4deg); }
+      30% { transform: rotate(3.5deg); }
+      70% { transform: rotate(-3.5deg); }
     }
 
     .badge-pill-hint {
       margin-top: 14px;
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(54, 69, 51, 0.85);
+      border: 1px solid rgba(255, 245, 224, 0.55);
       border-radius: 30px;
       padding: 7px 20px;
       color: #ffffff;
@@ -312,14 +326,14 @@
       text-transform: uppercase;
       font-weight: 600;
       white-space: nowrap;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.35);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
       animation: pillBob 2s infinite ease-in-out;
+      will-change: transform;
     }
 
     @keyframes pillBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(4px); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, 4px, 0); }
     }
 
     /* =========================================
@@ -328,8 +342,22 @@
     #page-invite {
       width: 100%;
       min-height: 100vh;
-      padding-bottom: 70px;
+      padding-bottom: 85px;
       background: var(--card-cream);
+      contain: layout style;
+    }
+
+    .reveal-section {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-section.in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
     }
 
     .hero-arch-container {
@@ -338,6 +366,7 @@
       aspect-ratio: 9 / 16;
       border-bottom: 2px solid #e7d8c6;
       background-color: #faf5ee;
+      /* Replace "hero-bg.png" with "data:image/png;base64,..." to embed directly */
       background-image: url("hero-bg.png");
       background-size: 100% 100%;
       background-position: center top;
@@ -360,19 +389,21 @@
 
     .reveal-text-group {
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s, transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
       width: 100%;
       height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
+      will-change: opacity, transform;
     }
 
     .reveal-text-group.revealed {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
     }
 
     .hero-lead {
@@ -450,9 +481,10 @@
       border-radius: 20px;
       border: 1px solid #ebdacf;
       text-align: center;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.03);
+      box-shadow: 0 6px 22px rgba(44, 34, 26, 0.04);
       position: relative;
       overflow: hidden;
+      contain: layout paint;
     }
 
     .scratch-card-subtitle {
@@ -477,8 +509,7 @@
 
     .heart-outline-svg {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
@@ -522,7 +553,6 @@
       line-height: 1;
       letter-spacing: 1.5px;
       margin: 2px 0;
-      text-shadow: 0 1px 1px rgba(0,0,0,0.05);
     }
 
     .heart-revealed-layer .month-val {
@@ -561,7 +591,8 @@
       z-index: 3;
       cursor: crosshair;
       touch-action: none;
-      transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+      transition: opacity 0.9s ease-out;
+      will-change: opacity;
     }
 
     .scratch-canvas.fade-out {
@@ -569,113 +600,186 @@
       pointer-events: none;
     }
 
-    .btn-save-date {
-      display: inline-block;
+    .btn-primary-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       background: var(--btn-green);
       color: #ffffff;
-      padding: 9px 28px;
-      border-radius: 20px;
+      padding: 10px 28px;
+      border-radius: 25px;
       font-family: var(--font-caps);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       font-weight: 600;
       text-decoration: none;
-      box-shadow: 0 4px 12px rgba(72, 92, 67, 0.3);
+      box-shadow: 0 5px 14px rgba(72, 92, 67, 0.32);
       cursor: pointer;
       border: none;
-      transition: 0.2s;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
-    .btn-save-date:hover {
-      background: #3a4a36;
-      transform: translateY(-1px);
+    .btn-primary-pill:active {
+      transform: scale(0.96);
     }
 
     /* =========================================
-       PHOTO CAROUSEL (TOUCH SWIPE & SIDES)
+       THEME-SYNCED TAMIL POEM ENVELOPE CARD
        ========================================= */
-    .carousel-wrap {
-      margin: 24px 16px;
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 16px;
-      border: 1px solid #ebdacf;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.03);
-    }
-
-    .carousel-viewport {
-      width: 100%;
-      height: 280px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #eee8e0;
+    .poem-envelope-section {
       position: relative;
-      touch-action: pan-y;
-      cursor: grab;
-      user-select: none;
+      margin: 26px 16px;
+      border-radius: 20px;
+      overflow: hidden;
+      padding: 34px 20px 30px;
+      text-align: center;
+      background-color: var(--sage-main);
+      background-image: 
+        radial-gradient(ellipse at 50% 20%, rgba(255,255,255,0.16) 0%, rgba(45, 58, 43, 0.45) 100%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 10%, transparent 11%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 5px);
+      background-size: 100% 100%, 26px 26px, 7px 7px;
+      border: 1.5px solid #d9c298;
+      box-shadow: 0 10px 26px rgba(61, 77, 58, 0.18);
+      contain: layout paint;
     }
 
-    .carousel-viewport:active {
-      cursor: grabbing;
+    .poem-envelope-inner {
+      position: relative;
+      z-index: 2;
     }
 
-    .carousel-slider {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.38s cubic-bezier(0.25, 1, 0.5, 1);
-      pointer-events: none;
+    .poem-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.64rem;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: #f3e0b8;
+      font-weight: 500;
+      margin-bottom: 8px;
     }
 
-    .carousel-item {
-      min-width: 100%;
-      height: 100%;
+    .poem-heading {
+      font-family: var(--font-headline);
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 22px;
+      text-shadow: 0 2px 8px rgba(34, 44, 32, 0.35);
     }
 
-    .carousel-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-
-    /* Invisible tap targets on sides for effortless navigation */
-    .carousel-side-nav {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 25%;
-      z-index: 5;
-    }
-    .carousel-side-left { left: 0; }
-    .carousel-side-right { right: 0; }
-
-    .carousel-dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .carousel-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #d8c7b8;
+    .poem-card-box {
+      background: #faf5ee;
+      border: 1.5px solid #d4b475;
+      border-radius: 16px;
+      padding: 28px 20px;
+      box-shadow: 0 10px 24px rgba(34, 44, 32, 0.22);
       cursor: pointer;
-      transition: 0.25s;
+      transition: transform 0.2s ease, background-color 0.35s ease;
     }
 
-    .carousel-dot.active {
-      background: var(--btn-green);
-      width: 24px;
-      border-radius: 10px;
+    .poem-card-box:active {
+      transform: scale(0.98);
+    }
+
+    .envelope-trigger {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .envelope-icon-svg {
+      width: 38px;
+      height: 38px;
+      color: var(--btn-green);
+      margin-bottom: 2px;
+    }
+
+    .envelope-open-script {
+      font-family: var(--font-script);
+      font-size: 2.4rem;
+      color: var(--text-dark);
+      line-height: 1;
+    }
+
+    .envelope-open-sub {
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: #8c6d42;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .poem-revealed-content {
+      display: none;
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .poem-card-box.is-open {
+      cursor: default;
+      background: #ffffff;
+    }
+
+    .poem-card-box.is-open .envelope-trigger {
+      display: none;
+    }
+
+    .poem-card-box.is-open .poem-revealed-content {
+      display: block;
+    }
+
+    .poem-card-box.is-open.fade-in .poem-revealed-content {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .poem-botanical-divider {
+      color: var(--gold-rich);
+      font-size: 1.05rem;
+      letter-spacing: 6px;
+      margin: 6px 0;
+    }
+
+    .tamil-verse {
+      font-family: "Noto Serif Tamil", serif;
+      font-size: 0.96rem;
+      line-height: 1.95;
+      color: #36281d;
+      font-weight: 600;
+      margin: 10px 0 12px;
+    }
+
+    .tamil-source {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--btn-green);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .english-translation {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: #635549;
+      border-top: 1px dashed #e2d2c1;
+      padding-top: 12px;
     }
 
     /* Live Countdown */
     .countdown-block {
-      margin: 26px 16px;
+      margin: 28px 16px;
       text-align: center;
     }
 
@@ -697,7 +801,8 @@
       padding: 16px 12px;
       border-radius: 16px;
       border: 1px solid #ebdacf;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+      box-shadow: 0 6px 20px rgba(44, 34, 26, 0.04);
+      contain: layout paint;
     }
 
     .timer-col {
@@ -708,7 +813,7 @@
 
     .timer-number {
       font-family: var(--font-headline);
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 600;
       color: #3b2f25;
       font-variant-numeric: tabular-nums;
@@ -716,7 +821,7 @@
 
     .timer-tag {
       font-family: var(--font-sans);
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -724,14 +829,14 @@
       font-weight: 600;
     }
 
-    /* Program Timeline: Clean & Minimal */
+    /* Section Headers & Cards */
     .section-header-title {
       text-align: center;
       font-family: var(--font-caps);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       letter-spacing: 3px;
       color: #3e3126;
-      margin: 32px 0 16px;
+      margin: 34px 0 16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -753,14 +858,9 @@
       border-radius: 16px;
       padding: 18px 20px;
       border: 1px solid #ebdacf;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      box-shadow: 0 6px 20px rgba(44, 34, 26, 0.04);
       position: relative;
-    }
-
-    .event-lamp-icon {
-      font-size: 1.15rem;
-      color: var(--gold-rich);
-      margin-bottom: 3px;
+      contain: layout paint;
     }
 
     .entry-title {
@@ -780,6 +880,7 @@
       letter-spacing: 0.3px;
     }
 
+    /* Venue & Map */
     .venue-center {
       text-align: center;
       margin-bottom: 12px;
@@ -807,7 +908,6 @@
       overflow: hidden;
       border: 1px solid #ebdacf;
       margin: 16px 0;
-      box-shadow: inset 0 0 6px rgba(0,0,0,0.05);
       background: #f2ede6;
     }
 
@@ -818,29 +918,12 @@
       display: block;
     }
 
-    .btn-view-map {
-      display: block;
-      width: fit-content;
-      margin: 14px auto 0;
-      background: var(--btn-green);
-      color: #ffffff;
-      padding: 10px 28px;
-      border-radius: 20px;
-      font-family: var(--font-caps);
-      font-size: 0.78rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(72, 92, 67, 0.28);
-    }
-
-    /* Floating Audio Pill */
+    /* Floating Audio Pill (No backdrop-filter for 60fps mobile scroll) */
     .music-chip {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid #d9c5b2;
       border-radius: 30px;
       padding: 8px 16px;
@@ -849,16 +932,15 @@
       gap: 8px;
       cursor: pointer;
       z-index: 99;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-family: var(--font-caps);
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       font-weight: 600;
       color: #554436;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.14);
     }
 
     .music-chip.playing {
-      background: #f7f3ee;
       border-color: var(--btn-green);
     }
 
@@ -866,7 +948,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #888;
+      background: #999;
     }
 
     .music-chip.playing .music-dot {
@@ -875,8 +957,8 @@
     }
 
     @keyframes pulseDot {
-      from { transform: scale(0.8); }
-      to { transform: scale(1.3); }
+      from { transform: scale(0.85); }
+      to { transform: scale(1.25); }
     }
   </style>
 </head>
@@ -884,23 +966,23 @@
 
   <div class="phone-container" id="phone-container">
 
+    <!-- Subtle Floating Gold Dust Particles -->
+    <canvas id="ambient-dust"></canvas>
+
     <!-- =========================================
-         PAGE 1: SAGE EMBOSSED ZIPPER COVER
+         PAGE 1: SILK & BRASS ZIPPER COVER
          ========================================= -->
     <div id="page-zipper">
       <div class="zipper-closed-teeth" id="closed-teeth"></div>
 
-      <!-- Left Curtain -->
       <div class="curtain-left" id="curtain-left">
         <div class="teeth-left"></div>
       </div>
 
-      <!-- Right Curtain -->
       <div class="curtain-right" id="curtain-right">
         <div class="teeth-right"></div>
       </div>
 
-      <!-- CLEAN, PURE ROUND MEDALLION -->
       <div class="zipper-runner" id="zipper-runner">
         <div class="zipper-round-wrap">
           <svg class="round-svg-bg" viewBox="0 0 162 162" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -917,7 +999,7 @@
 
           <div class="round-medallion-content">
             <div class="medallion-crest">❦</div>
-            <div class="medallion-names">M & A</div>
+            <div class="medallion-names">A & M</div>
             <div class="medallion-sub">The Wedding</div>
           </div>
         </div>
@@ -939,16 +1021,15 @@
          ========================================= -->
     <div id="page-invite">
 
-      <!-- Palace Arch Pavilion Header with Strict Corridor Safe-Zone -->
       <div class="hero-arch-container">
         <div class="hero-safe-corridor">
           <div class="reveal-text-group" id="reveal-text-group">
             <div class="hero-lead">We're getting married</div>
 
             <div class="names-boxed-group">
-              <div class="couple-title-groom">Miruthula</div>
+              <div class="couple-title-groom">Agileshwaran</div>
               <span class="hero-ampersand">&</span>
-              <div class="couple-title-bride">Agileshwaran</div>
+              <div class="couple-title-bride">Miruthula</div>
             </div>
 
             <div class="family-parents-box">
@@ -963,8 +1044,8 @@
         </div>
       </div>
 
-      <!-- Scratch to Reveal Card: Fully Filled, Grand Heart Display -->
-      <div class="scratch-card">
+      <!-- Scratch to Reveal Card -->
+      <div class="scratch-card reveal-section">
         <div class="scratch-card-subtitle">Scratch the heart below to uncover the date</div>
 
         <div class="heart-stage" id="heart-stage">
@@ -973,7 +1054,6 @@
                   stroke="#cbb287" stroke-width="2" stroke-dasharray="3.5 3.5"/>
           </svg>
 
-          <!-- Rich, perfectly filled heart typography -->
           <div class="heart-revealed-layer">
             <div class="heart-top-filigree">❦</div>
             <div class="sub-forever">Our forever begins</div>
@@ -985,40 +1065,46 @@
           <canvas class="scratch-canvas" id="scratch-canvas" width="280" height="255"></canvas>
         </div>
 
-        <a href="javascript:void(0)" onclick="openGoogleCalendar()" class="btn-save-date">Save The Date</a>
+        <button type="button" onclick="openGoogleCalendar()" class="btn-primary-pill">Save The Date</button>
       </div>
 
-      <!-- Photo Carousel with Swipe Gestures & Side Tap -->
-<div class="carousel-wrap">
-  <div class="carousel-viewport" id="carousel-viewport">
-    <div class="carousel-slider" id="carousel-slider">
-      <div class="carousel-item">
-        <img src="family.jpg" alt="Photo 1" onerror="this.onerror=null; this.src='mithu.jpg';">
+      <!-- Theme-Synced Tamil Poem Envelope Card -->
+      <div class="poem-envelope-section reveal-section">
+        <div class="poem-envelope-inner">
+          <div class="poem-eyebrow">A Moment Made Complete By You</div>
+          <h2 class="poem-heading">With Grateful Hearts</h2>
+
+          <div class="poem-card-box" id="poem-card-box" onclick="openPoemCard()">
+            <!-- Closed Envelope State -->
+            <div class="envelope-trigger">
+              <svg class="envelope-icon-svg" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 8.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8.5l8 5 8-5Zm-8 2.65L4.4 6.4 12 2l7.6 4.4-7.6 4.75ZM8.5 7.25h7v1.2h-7v-1.2Zm0 2.2h5v1.2h-5v-1.2Z"/>
+              </svg>
+              <div class="envelope-open-script">Open</div>
+              <div class="envelope-open-sub">A Message For You</div>
+            </div>
+
+            <!-- Revealed Tamil Poem & Translation -->
+            <div class="poem-revealed-content">
+              <div class="poem-botanical-divider">— ❦ —</div>
+              <div class="tamil-verse">
+                யாயும் ஞாயும் யாரா கியரோ<br>
+                எந்தையும் நுந்தையும் எம்முறைக் கேளிர்<br>
+                செம்புலப் பெயல்நீர் போல<br>
+                அன்புடை நெஞ்சம் தாம் கலந்தனவே.
+              </div>
+              <div class="tamil-source">Kuruntokai 40 &bull; Sangam Literature</div>
+              <p class="english-translation">
+                "What could my mother be to yours? What kin was my father to yours before today? Yet, like rain falling upon red earth, our loving hearts have mingled as one."
+              </p>
+              <div class="poem-botanical-divider" style="margin-top: 10px;">❦</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="carousel-item">
-        <img src="mithu.jpg" alt="Photo 2" onerror="this.onerror=null; this.src='agil.jpg';">
-      </div>
-      <div class="carousel-item">
-        <img src="agil.jpg" alt="Photo 3" onerror="this.onerror=null; this.src='couple.jpg';">
-      </div>
-      <div class="carousel-item">
-        <img src="couple.jpg" alt="Photo 4" onerror="this.onerror=null; this.src='family.jpg';">
-      </div>
-    </div>
-    <!-- Left and right side click areas -->
-    <div class="carousel-side-nav carousel-side-left" id="prev-nav"></div>
-    <div class="carousel-side-nav carousel-side-right" id="next-nav"></div>
-  </div>
-  <div class="carousel-dots">
-    <div class="carousel-dot active" onclick="manualSlide(0)"></div>
-    <div class="carousel-dot" onclick="manualSlide(1)"></div>
-    <div class="carousel-dot" onclick="manualSlide(2)"></div>
-    <div class="carousel-dot" onclick="manualSlide(3)"></div>
-  </div>
-</div>
 
       <!-- Live Countdown -->
-      <div class="countdown-block">
+      <div class="countdown-block reveal-section">
         <div class="countdown-title">Counting Down to Forever</div>
         <div class="timer-boxes">
           <div class="timer-col">
@@ -1040,22 +1126,22 @@
         </div>
       </div>
 
-      <!-- Program Timeline: Clean & Minimal -->
-      <div class="section-header-title">Program Timeline</div>
+      <!-- Program Timeline -->
+      <div class="section-header-title reveal-section">Program Timeline</div>
 
-      <div class="card-entry">
+      <div class="card-entry reveal-section">
         <h3 class="entry-title">Reception</h3>
         <div class="entry-time">Thursday, 11th March 2027 &bull; 6:00 PM – 9:00 PM</div>
       </div>
 
-      <div class="card-entry">
+      <div class="card-entry reveal-section">
         <h3 class="entry-title">Muhurtham</h3>
         <div class="entry-time">Friday, 12th March 2027 &bull; 6:00 AM – 7:00 AM</div>
       </div>
 
-      <!-- Venue & Location Section with Exact Map Embed -->
-      <div class="section-header-title">Venue & Location</div>
-      <div class="card-entry">
+      <!-- Venue & Location -->
+      <div class="section-header-title reveal-section">Venue & Location</div>
+      <div class="card-entry reveal-section">
         <div class="venue-center">
           <h3 class="venue-name">RPT Thirumana Mandapam</h3>
           <div class="venue-sub">Mullamparappu, Tamil Nadu</div>
@@ -1070,18 +1156,25 @@
           </iframe>
         </div>
 
-        <a href="https://maps.app.goo.gl/4MpsrRrhXo4avKHz9" target="_blank" class="btn-view-map">View on Google Maps 📍</a>
+        <div style="text-align: center; margin-top: 14px;">
+          <a href="https://maps.app.goo.gl/4MpsrRrhXo4avKHz9" target="_blank" rel="noopener" class="btn-primary-pill">View on Google Maps 📍</a>
+        </div>
       </div>
 
-      <!-- Closing Blessing Card -->
-      <div class="card-entry" style="text-align: center; border: 2px dashed #d8c4b2; margin-top: 30px;">
+      <!-- Closing Blessing & One-Tap WhatsApp RSVP Card -->
+      <div class="card-entry reveal-section" style="text-align: center; border: 2px dashed #d8c4b2; margin-top: 30px;">
         <div style="font-size: 1.4rem; color: var(--gold-rich); margin-bottom: 6px;">❦</div>
         <p style="font-family: var(--font-headline); font-style: italic; font-size: 1.05rem; line-height: 1.8; color: #5c4b3f;">
           "Your esteemed presence and warm blessings will make our special day truly memorable."
         </p>
-        <div style="font-family: var(--font-script); font-size: 2.8rem; color: #8c7052; margin-top: 10px; line-height: 1;">
-          Mithu Agil & Family
+        <div style="font-family: var(--font-script); font-size: 2.8rem; color: #8c7052; margin: 10px 0 16px; line-height: 1;">
+          Agil Mithu & Family
         </div>
+        <!-- Replace 919876543210 with your WhatsApp number -->
+        <a href="https://event.whatsapp.com/SS7lvgAGmoFczZiaQWdpbGVzaHdhcmFu" 
+           target="_blank" rel="noopener" class="btn-primary-pill">
+          Send Wishes / RSVP 💬
+        </a>
       </div>
 
     </div>
@@ -1093,484 +1186,444 @@
     </div>
 
     <audio id="audio-bg" loop preload="auto" playsinline>
-	  <source src="music.mp3" type="audio/mpeg">
-	</audio>
+      <source src="music.mp3" type="audio/mpeg">
+    </audio>
 
   </div>
 
   <script>
-    /* =========================================
-       1. SYNCHRONIZED DRAG & TAP UNZIP ENGINE
-       ========================================= */
-    const runner = document.getElementById('zipper-runner');
-    const curtainLeft = document.getElementById('curtain-left');
-    const curtainRight = document.getElementById('curtain-right');
-    const closedTeeth = document.getElementById('closed-teeth');
-    const pageZipper = document.getElementById('page-zipper');
-    const phoneContainer = document.getElementById('phone-container');
-    const revealTextGroup = document.getElementById('reveal-text-group');
-
-    const startPercent = 25;
-    const endPercent = 95;
-    let isUnzipped = false;
-    let isDragging = false;
-    let startY = 0;
-    let currentDragY = 0;
-
-    function applyUnzipState(progress) {
-      const currentPos = startPercent + (endPercent - startPercent) * progress;
-      runner.style.top = currentPos + '%';
-      closedTeeth.style.height = (100 - currentPos) + '%';
-
-      const leftPeelX = 100 - (progress * 100);
-      curtainLeft.style.clipPath = `polygon(0 0, ${leftPeelX}% 0, 100% ${currentPos}%, 100% 100%, 0 100%)`;
-
-      const rightPeelX = progress * 100;
-      curtainRight.style.clipPath = `polygon(${rightPeelX}% 0, 100% 0, 100% 100%, 0 100%, 0 ${currentPos}%)`;
-    }
-
-    function completeUnzip() {
-      if (isUnzipped) return;
-      isUnzipped = true;
-      playAudioSafe();
-
-      const obj = { p: (parseFloat(runner.style.top || startPercent) - startPercent) / (endPercent - startPercent) };
-      gsap.to(obj, {
-        p: 1,
-        duration: 0.9,
-        ease: "power2.out",
-        onUpdate: () => applyUnzipState(obj.p),
-        onComplete: () => {
-          gsap.to(pageZipper, {
-            opacity: 0,
-            duration: 0.4,
-            onComplete: () => {
-              pageZipper.style.display = 'none';
-
-              document.documentElement.classList.add('unzipped-page');
-              document.body.classList.add('unzipped-page');
-              phoneContainer.classList.add('unzipped-page');
-
-              setTimeout(() => {
-                revealTextGroup.classList.add('revealed');
-              }, 400);
-
-              initHeart();
-              startCarousel();
-            }
-          });
+    document.addEventListener('DOMContentLoaded', () => {
+      const pulseHaptic = (ms) => {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(ms); } catch (_) {}
         }
-      });
-    }
+      };
 
-    function resetZipper() {
-      const obj = { p: (parseFloat(runner.style.top || startPercent) - startPercent) / (endPercent - startPercent) };
-      gsap.to(obj, {
-        p: 0,
-        duration: 0.4,
-        ease: "power2.out",
-        onUpdate: () => applyUnzipState(obj.p)
-      });
-    }
+      /* =========================================
+         1. GPU-ACCELERATED ZIPPER ENGINE
+         ========================================= */
+      const runner = document.getElementById('zipper-runner');
+      const curtainLeft = document.getElementById('curtain-left');
+      const curtainRight = document.getElementById('curtain-right');
+      const closedTeeth = document.getElementById('closed-teeth');
+      const pageZipper = document.getElementById('page-zipper');
+      const phoneContainer = document.getElementById('phone-container');
+      const revealTextGroup = document.getElementById('reveal-text-group');
 
-    runner.addEventListener('pointerdown', (e) => {
-      if (isUnzipped) return;
-      isDragging = true;
-      startY = e.clientY;
-      runner.setPointerCapture(e.pointerId);
-    });
+      const startPercent = 25;
+      const endPercent = 95;
+      let isUnzipped = false;
+      let isDragging = false;
+      let startY = 0;
+      let currentDragY = 0;
+      let currentProgress = 0;
+      let rafPending = false;
+      let lastHapticStep = 0;
 
-    window.addEventListener('pointermove', (e) => {
-      if (!isDragging || isUnzipped) return;
-      const deltaY = e.clientY - startY;
-      const totalH = window.innerHeight * 0.7;
-      const progress = Math.max(0, Math.min(1, deltaY / totalH));
-      applyUnzipState(progress);
-      currentDragY = deltaY;
-    });
+      function renderUnzipFrame() {
+        rafPending = false;
+        const currentPos = startPercent + (endPercent - startPercent) * currentProgress;
 
-    window.addEventListener('pointerup', (e) => {
-      if (!isDragging || isUnzipped) return;
-      isDragging = false;
-      if (currentDragY > 100) {
-        completeUnzip();
-      } else {
-        resetZipper();
-      }
-    });
+        runner.style.transform = `translate3d(-50%, ${currentPos}vh, 0)`;
+        closedTeeth.style.transform = `translate3d(-50%, ${currentPos}%, 0)`;
 
-    runner.addEventListener('click', () => {
-      if (!isUnzipped && currentDragY < 10) {
-        completeUnzip();
-      }
-    });
-
-    applyUnzipState(0);
-
-    /* =========================================
-       2. STRICT 90% SCRATCH ENGINE
-       ========================================= */
-    const canvas = document.getElementById('scratch-canvas');
-    const ctx = canvas.getContext('2d');
-    let isScratchingActive = false;
-    let isHeartRevealed = false;
-    let lastCheckTime = 0;
-
-    function drawFullRoundHeartPath(c, ox, oy, scale) {
-      c.beginPath();
-      const x = ox + 140 * scale;
-      const y = oy + 236 * scale;
-      c.moveTo(x, y);
-      c.bezierCurveTo(ox + 116 * scale, oy + 218 * scale, ox + 20 * scale, oy + 153 * scale, ox + 20 * scale, oy + 83 * scale);
-      c.bezierCurveTo(ox + 20 * scale, oy + 39 * scale, ox + 53 * scale, oy + 16 * scale, ox + 90 * scale, oy + 16 * scale);
-      c.bezierCurveTo(ox + 113 * scale, oy + 16 * scale, ox + 130 * scale, oy + 29 * scale, ox + 140 * scale, oy + 44 * scale);
-      c.bezierCurveTo(ox + 150 * scale, oy + 29 * scale, ox + 167 * scale, oy + 16 * scale, ox + 190 * scale, oy + 16 * scale);
-      c.bezierCurveTo(ox + 227 * scale, oy + 16 * scale, ox + 260 * scale, oy + 39 * scale, ox + 260 * scale, oy + 83 * scale);
-      c.bezierCurveTo(ox + 260 * scale, oy + 153 * scale, ox + 164 * scale, oy + 218 * scale, x, y);
-      c.closePath();
-    }
-
-    function initHeart() {
-      ctx.save();
-      drawFullRoundHeartPath(ctx, 0, 0, 1);
-      ctx.clip();
-
-      const grad = ctx.createLinearGradient(0, 0, 280, 255);
-      grad.addColorStop(0, '#657a5f');
-      grad.addColorStop(0.5, '#8fa887');
-      grad.addColorStop(1, '#50634c');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 280, 255);
-
-      ctx.fillStyle = 'rgba(255, 235, 195, 0.65)';
-      for (let i = 0; i < 110; i++) {
-        ctx.beginPath();
-        ctx.arc(Math.random() * 280, Math.random() * 255, Math.random() * 2.2 + 0.6, 0, Math.PI * 2);
-        ctx.fill();
+        const slideOutX = currentProgress * 102;
+        const skewDeg = currentProgress * 7;
+        curtainLeft.style.transform = `translate3d(-${slideOutX}%, 0, 0) skewY(${skewDeg}deg)`;
+        curtainRight.style.transform = `translate3d(${slideOutX}%, 0, 0) skewY(-${skewDeg}deg)`;
       }
 
-      ctx.font = 'bold 11px Montserrat, sans-serif';
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.fillText('SCRATCH HERE', 140, 118);
-      ctx.font = '9px Montserrat, sans-serif';
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.fillText('✨ RUB TO UNVEIL ✨', 140, 138);
-      ctx.restore();
-    }
-
-    function triggerRevealingBurst() {
-      const rect = document.getElementById('heart-stage').getBoundingClientRect();
-      const x = (rect.left + rect.width / 2) / window.innerWidth;
-      const y = (rect.top + rect.height / 2) / window.innerHeight;
-
-      confetti({
-        particleCount: 80,
-        spread: 80,
-        origin: { x: x, y: y },
-        colors: ['#c5a470', '#e3c996', '#61775d', '#8fa688', '#ffffff'],
-        ticks: 200,
-        gravity: 0.8,
-        scalar: 0.95,
-        shapes: ['circle']
-      });
-    }
-
-    function calculateScratchPercentage() {
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const pixels = imgData.data;
-      let transparentPixels = 0;
-      let totalHeartPixels = 0;
-
-      for (let i = 3; i < pixels.length; i += 16) {
-        totalHeartPixels++;
-        if (pixels[i] < 32) {
-          transparentPixels++;
+      function scheduleUnzipRender(progress) {
+        currentProgress = progress;
+        const step = Math.floor(progress * 10);
+        if (step !== lastHapticStep) {
+          lastHapticStep = step;
+          pulseHaptic(6);
+        }
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(renderUnzipFrame);
         }
       }
 
-      return (transparentPixels / totalHeartPixels);
-    }
+      function completeUnzip() {
+        if (isUnzipped) return;
+        isUnzipped = true;
+        pulseHaptic([15, 30, 20]);
+        playAudioSafe();
 
-    function checkScratchCoverage() {
-      if (isHeartRevealed) return;
-      const now = performance.now();
-      if (now - lastCheckTime > 90) {
+        const animState = { p: currentProgress };
+        gsap.to(animState, {
+          p: 1,
+          duration: 0.72,
+          ease: "power3.out",
+          onUpdate: () => scheduleUnzipRender(animState.p),
+          onComplete: () => {
+            gsap.to(pageZipper, {
+              opacity: 0,
+              duration: 0.28,
+              onComplete: () => {
+                pageZipper.style.display = 'none';
+                document.documentElement.classList.add('unzipped-page');
+                document.body.classList.add('unzipped-page');
+                phoneContainer.classList.add('unzipped-page');
+
+                requestAnimationFrame(() => {
+                  revealTextGroup.classList.add('revealed');
+                });
+
+                initHeart();
+                startAmbientDust();
+                initScrollObserver();
+              }
+            });
+          }
+        });
+      }
+
+      function resetZipper() {
+        const animState = { p: currentProgress };
+        gsap.to(animState, {
+          p: 0,
+          duration: 0.35,
+          ease: "power2.out",
+          onUpdate: () => scheduleUnzipRender(animState.p)
+        });
+      }
+
+      runner.addEventListener('pointerdown', (e) => {
+        if (isUnzipped) return;
+        isDragging = true;
+        startY = e.clientY;
+        currentDragY = 0;
+        pulseHaptic(10);
+        runner.setPointerCapture(e.pointerId);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging || isUnzipped) return;
+        const deltaY = e.clientY - startY;
+        const totalH = window.innerHeight * 0.65;
+        const progress = Math.max(0, Math.min(1, deltaY / totalH));
+        currentDragY = deltaY;
+        scheduleUnzipRender(progress);
+      }, { passive: true });
+
+      window.addEventListener('pointerup', () => {
+        if (!isDragging || isUnzipped) return;
+        isDragging = false;
+        if (currentDragY > 85) {
+          completeUnzip();
+        } else {
+          resetZipper();
+        }
+      });
+
+      runner.addEventListener('click', () => {
+        if (!isUnzipped && Math.abs(currentDragY) < 12) {
+          completeUnzip();
+        }
+      });
+
+      renderUnzipFrame();
+
+      /* =========================================
+         2. OPTIMIZED 90% SCRATCH ENGINE
+         ========================================= */
+      const canvas = document.getElementById('scratch-canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      let isScratchingActive = false;
+      let isHeartRevealed = false;
+      let lastCheckTime = 0;
+      let cachedRect = null;
+
+      function drawFullRoundHeartPath(c) {
+        c.beginPath();
+        c.moveTo(140, 236);
+        c.bezierCurveTo(116, 218, 20, 153, 20, 83);
+        c.bezierCurveTo(20, 39, 53, 16, 90, 16);
+        c.bezierCurveTo(113, 16, 130, 29, 140, 44);
+        c.bezierCurveTo(150, 29, 167, 16, 190, 16);
+        c.bezierCurveTo(227, 16, 260, 39, 260, 83);
+        c.bezierCurveTo(260, 153, 164, 218, 140, 236);
+        c.closePath();
+      }
+
+      function initHeart() {
+        ctx.save();
+        drawFullRoundHeartPath(ctx);
+        ctx.clip();
+
+        const grad = ctx.createLinearGradient(0, 0, 280, 255);
+        grad.addColorStop(0, '#657a5f');
+        grad.addColorStop(0.5, '#8fa887');
+        grad.addColorStop(1, '#50634c');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 280, 255);
+
+        ctx.fillStyle = 'rgba(255, 235, 195, 0.65)';
+        for (let i = 0; i < 85; i++) {
+          ctx.beginPath();
+          ctx.arc(Math.random() * 280, Math.random() * 255, Math.random() * 2 + 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.font = 'bold 11px Montserrat, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.fillText('SCRATCH HERE', 140, 118);
+        ctx.font = '9px Montserrat, sans-serif';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.fillText('✨ RUB TO UNVEIL ✨', 140, 138);
+        ctx.restore();
+      }
+
+      function triggerRevealingBurst() {
+        pulseHaptic([25, 40, 25]);
+        if (typeof confetti !== 'function') return;
+        const rect = document.getElementById('heart-stage').getBoundingClientRect();
+        confetti({
+          particleCount: 75,
+          spread: 75,
+          origin: {
+            x: (rect.left + rect.width / 2) / window.innerWidth,
+            y: (rect.top + rect.height / 2) / window.innerHeight
+          },
+          colors: ['#c5a470', '#e3c996', '#61775d', '#8fa688', '#ffffff'],
+          ticks: 180,
+          gravity: 0.85,
+          scalar: 0.9,
+          shapes: ['circle']
+        });
+      }
+
+      function checkScratchCoverage() {
+        if (isHeartRevealed) return;
+        const now = performance.now();
+        if (now - lastCheckTime < 180) return;
         lastCheckTime = now;
-        const percentage = calculateScratchPercentage();
 
-        if (percentage >= 0.90) {
+        const imgData = ctx.getImageData(20, 16, 240, 220).data;
+        let transparentPixels = 0;
+        let sampledPixels = 0;
+
+        for (let i = 3; i < imgData.length; i += 32) {
+          sampledPixels++;
+          if (imgData[i] < 32) transparentPixels++;
+        }
+
+        if (transparentPixels / sampledPixels >= 0.90) {
           isHeartRevealed = true;
           canvas.classList.add('fade-out');
           triggerRevealingBurst();
-
-          setTimeout(() => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-          }, 1200);
+          setTimeout(() => ctx.clearRect(0, 0, canvas.width, canvas.height), 950);
         }
       }
-    }
 
-    function scratchAtPoint(x, y) {
-      if (isHeartRevealed) return;
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      ctx.arc(x, y, 20, 0, Math.PI * 2);
-      ctx.fill();
-      checkScratchCoverage();
-    }
+      function scratchAtPoint(clientX, clientY) {
+        if (isHeartRevealed || !cachedRect) return;
+        const x = (clientX - cachedRect.left) * (canvas.width / cachedRect.width);
+        const y = (clientY - cachedRect.top) * (canvas.height / cachedRect.height);
 
-    function getCoords(e) {
-      const rect = canvas.getBoundingClientRect();
-      const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const cy = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (cx - rect.left) * (canvas.width / rect.width),
-        y: (cy - rect.top) * (canvas.height / rect.height)
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+        checkScratchCoverage();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        isScratchingActive = true;
+        cachedRect = canvas.getBoundingClientRect();
+        canvas.setPointerCapture(e.pointerId);
+        pulseHaptic(8);
+        scratchAtPoint(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (isScratchingActive) scratchAtPoint(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('pointerup', () => {
+        isScratchingActive = false;
+        checkScratchCoverage();
+      });
+
+      /* =========================================
+         3. TAMIL POEM ENVELOPE REVEAL
+         ========================================= */
+      window.openPoemCard = function() {
+        const card = document.getElementById('poem-card-box');
+        if (!card || card.classList.contains('is-open')) return;
+        pulseHaptic([12, 25, 12]);
+
+        card.classList.add('is-open');
+        requestAnimationFrame(() => {
+          card.classList.add('fade-in');
+        });
       };
-    }
 
-    canvas.addEventListener('mousedown', (e) => {
-      isScratchingActive = true;
-      const p = getCoords(e);
-      scratchAtPoint(p.x, p.y);
-    });
-    window.addEventListener('mouseup', () => { isScratchingActive = false; });
-    canvas.addEventListener('mousemove', (e) => {
-      if (isScratchingActive) {
-        const p = getCoords(e);
-        scratchAtPoint(p.x, p.y);
+      /* =========================================
+         4. COUNTDOWN TIMER
+         ========================================= */
+      const celebrationTime = new Date(2027, 2, 11, 18, 0, 0).getTime();
+      const elDays = document.getElementById('t-days');
+      const elHrs = document.getElementById('t-hrs');
+      const elMins = document.getElementById('t-mins');
+      const elSecs = document.getElementById('t-secs');
+      let lastVals = ['', '', '', ''];
+
+      function tickTimer() {
+        let diff = Math.max(0, celebrationTime - Date.now());
+        const days = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        diff %= 86400000;
+        const hours = String(Math.floor(diff / 3600000)).padStart(2, '0');
+        diff %= 3600000;
+        const minutes = String(Math.floor(diff / 60000)).padStart(2, '0');
+        const seconds = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+
+        if (days !== lastVals[0]) { elDays.textContent = days; lastVals[0] = days; }
+        if (hours !== lastVals[1]) { elHrs.textContent = hours; lastVals[1] = hours; }
+        if (minutes !== lastVals[2]) { elMins.textContent = minutes; lastVals[2] = minutes; }
+        if (seconds !== lastVals[3]) { elSecs.textContent = seconds; lastVals[3] = seconds; }
       }
-    });
 
-    canvas.addEventListener('touchstart', (e) => {
-      isScratchingActive = true;
-      const p = getCoords(e);
-      scratchAtPoint(p.x, p.y);
-      e.preventDefault();
-    }, { passive: false });
-    window.addEventListener('touchend', () => { isScratchingActive = false; });
-    canvas.addEventListener('touchmove', (e) => {
-      if (isScratchingActive) {
-        const p = getCoords(e);
-        scratchAtPoint(p.x, p.y);
-      }
-      e.preventDefault();
-    }, { passive: false });
+      tickTimer();
+      setInterval(tickTimer, 1000);
 
-    /* =========================================
-       3. PHOTO CAROUSEL (SWIPE GESTURE & SIDE TOUCH)
-       ========================================= */
-    const totalSlides = 4;
-    let activeIndex = 0;
-    let carouselTimer = null;
-    const viewport = document.getElementById('carousel-viewport');
-    const slider = document.getElementById('carousel-slider');
-    const dots = document.querySelectorAll('.carousel-dot');
+      /* =========================================
+         5. GOOGLE CALENDAR REDIRECT
+         ========================================= */
+      const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      window.openGoogleCalendar = function() {
+        pulseHaptic(12);
+        const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+          `&text=${encodeURIComponent("Miruthula & Agileshwaran Wedding & Reception")}` +
+          `&dates=20270311T180000/20270312T080000` +
+          `&details=${encodeURIComponent("Reception: Mar 11, 2027 (6:00 PM - 9:00 PM)\nMuhurtham: Mar 12, 2027 (6:00 AM - 7:30 AM)\nLocation: RPT Thirumana Mandapam, Mullamparappu, Tamil Nadu\nMap: https://maps.app.goo.gl/4MpsrRrhXo4avKHz9")}` +
+          `&location=${encodeURIComponent("RPT Thirumana Mandapam, Mullamparappu, Tamil Nadu")}`;
 
-    function gotoSlide(idx) {
-      activeIndex = (idx + totalSlides) % totalSlides;
-      if (slider) slider.style.transform = `translateX(-${activeIndex * 100}%)`;
-      dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIndex));
-    }
-
-    function manualSlide(idx) {
-      gotoSlide(idx);
-      resetAutoPlay();
-    }
-
-    function startCarousel() {
-      if (carouselTimer) clearInterval(carouselTimer);
-      carouselTimer = setInterval(() => {
-        gotoSlide(activeIndex + 1);
-      }, 3800);
-    }
-
-    function resetAutoPlay() {
-      clearInterval(carouselTimer);
-      startCarousel();
-    }
-
-    // Touch & Swipe mechanics
-    let touchStartX = 0;
-    let touchEndX = 0;
-    let touchStartY = 0;
-    let isSwiping = false;
-
-    viewport.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-      isSwiping = true;
-    }, { passive: true });
-
-    viewport.addEventListener('touchend', (e) => {
-      if (!isSwiping) return;
-      touchEndX = e.changedTouches[0].screenX;
-      const touchEndY = e.changedTouches[0].screenY;
-      
-      const diffX = touchEndX - touchStartX;
-      const diffY = touchEndY - touchStartY;
-
-      // Ensure horizontal swipe intent over vertical page scroll
-      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 38) {
-        if (diffX < 0) {
-          gotoSlide(activeIndex + 1); // Swipe Left -> Next
+        if (isMobileDevice) {
+          window.location.href = calUrl;
         } else {
-          gotoSlide(activeIndex - 1); // Swipe Right -> Prev
+          window.open(calUrl, '_blank');
         }
-        resetAutoPlay();
+      };
+
+      /* =========================================
+         6. AUDIO HANDLER (DEFAULT ON)
+         ========================================= */
+      const audioEl = document.getElementById('audio-bg');
+      const chip = document.getElementById('music-chip');
+      const chipLabel = document.getElementById('music-text');
+      let playing = false;
+
+      function playAudioSafe() {
+        if (!audioEl || playing) return;
+        audioEl.play().then(() => {
+          playing = true;
+          chip.classList.add('playing');
+          chipLabel.textContent = 'MUSIC ON';
+        }).catch(() => {
+          playing = false;
+          chip.classList.remove('playing');
+          chipLabel.textContent = 'MUSIC OFF';
+        });
       }
-      isSwiping = false;
-    }, { passive: true });
 
-    // Side Taps
-    document.getElementById('prev-nav').addEventListener('click', (e) => {
-      e.stopPropagation();
-      gotoSlide(activeIndex - 1);
-      resetAutoPlay();
-    });
-
-    document.getElementById('next-nav').addEventListener('click', (e) => {
-      e.stopPropagation();
-      gotoSlide(activeIndex + 1);
-      resetAutoPlay();
-    });
-
-    // Mouse Drag support for desktop preview
-    let isMouseDown = false;
-    let mouseStartX = 0;
-
-    viewport.addEventListener('mousedown', (e) => {
-      isMouseDown = true;
-      mouseStartX = e.clientX;
-    });
-
-    window.addEventListener('mouseup', (e) => {
-      if (!isMouseDown) return;
-      const diffX = e.clientX - mouseStartX;
-      if (Math.abs(diffX) > 40) {
-        if (diffX < 0) {
-          gotoSlide(activeIndex + 1);
+      window.toggleMusicPlayback = function() {
+        if (!audioEl) return;
+        pulseHaptic(10);
+        if (playing) {
+          audioEl.pause();
+          playing = false;
+          chip.classList.remove('playing');
+          chipLabel.textContent = 'MUSIC OFF';
         } else {
-          gotoSlide(activeIndex - 1);
+          audioEl.play().then(() => {
+            playing = true;
+            chip.classList.add('playing');
+            chipLabel.textContent = 'MUSIC ON';
+          });
         }
-        resetAutoPlay();
-      }
-      isMouseDown = false;
-    });
+      };
 
-    /* =========================================
-       4. COUNTDOWN TIMER (March 11, 2027, 6:00 PM)
-       ========================================= */
-    const celebrationDate = new Date(2027, 2, 11, 18, 0, 0);
-
-    function tickTimer() {
-      const now = new Date();
-      let diff = celebrationDate - now;
-
-      if (diff <= 0) {
-        document.getElementById('t-days').textContent = '00';
-        document.getElementById('t-hrs').textContent = '00';
-        document.getElementById('t-mins').textContent = '00';
-        document.getElementById('t-secs').textContent = '00';
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      diff %= (1000 * 60 * 60 * 24);
-      const hours = Math.floor(diff / (1000 * 60 * 60));
-      diff %= (1000 * 60 * 60);
-      const minutes = Math.floor(diff / (1000 * 60));
-      diff %= (1000 * 60);
-      const seconds = Math.floor(diff / 1000);
-
-      const pad = (n) => String(n).padStart(2, '0');
-      document.getElementById('t-days').textContent = pad(days);
-      document.getElementById('t-hrs').textContent = pad(hours);
-      document.getElementById('t-mins').textContent = pad(minutes);
-      document.getElementById('t-secs').textContent = pad(seconds);
-    }
-
-    tickTimer();
-    setInterval(tickTimer, 1000);
-
-    /* =========================================
-       5. GOOGLE CALENDAR REDIRECT
-       ========================================= */
-    const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const calData = {
-      title: "Miruthula & Agileshwaran Wedding & Reception",
-      details: "Reception: Mar 11, 2027 (6:00 PM - 9:00 PM)\nMuhurtham: Mar 12, 2027 (6:00 AM - 7:30 AM)\nLocation: RPT Thirumana Mandapam, Mullamparappu, Tamil Nadu\nMap: https://maps.app.goo.gl/4MpsrRrhXo4avKHz9",
-      location: "RPT Thirumana Mandapam, Mullamparappu, Tamil Nadu",
-      startDate: "20270311T180000",
-      endDate: "20270312T080000"
-    };
-
-    function openGoogleCalendar() {
-      const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE` +
-        `&text=${encodeURIComponent(calData.title)}` +
-        `&dates=${calData.startDate}/${calData.endDate}` +
-        `&details=${encodeURIComponent(calData.details)}` +
-        `&location=${encodeURIComponent(calData.location)}`;
-
-      if (isMobileDevice) {
-        window.location.href = calUrl;
-      } else {
-        window.open(calUrl, '_blank');
-      }
-    }
-
-    /* =========================================
-   6. AUDIO HANDLER (DEFAULT ON)
-   ========================================= */
-	const audioEl = document.getElementById('audio-bg');
-	const chip = document.getElementById('music-chip');
-	const chipLabel = document.getElementById('music-text');
-	let playing = false;
-
-	function playAudioSafe() {
-	  if (!audioEl || playing) return;
-		audioEl.play().then(() => {
-		playing = true;
-		chip.classList.add('playing');
-		chipLabel.textContent = 'MUSIC ON';
-	  }).catch(() => {
-	// If blocked prior to gesture, keep ready for first tap
-		playing = false;
-		chip.classList.remove('playing');
-		chipLabel.textContent = 'MUSIC OFF';
-	  });
-	}
-
-	function toggleMusicPlayback() {
-	  if (!audioEl) return;
-	  if (playing) {
-		audioEl.pause();
-		playing = false;
-		chip.classList.remove('playing');
-		chipLabel.textContent = 'MUSIC OFF';
-	  } else {
-		audioEl.play().then(() => {
-			playing = true;
-			chip.classList.add('playing');
-			chipLabel.textContent = 'MUSIC ON';
-		});
-	  }
-	}
-
-	// 1. Attempt autoplay immediately on load (works on desktop if allowed)
-	window.addEventListener('DOMContentLoaded', () => {
-	  playAudioSafe();
-	});
-
-	// 2. Fallback: Unlock audio on the guest's very first screen touch anywhere
-	const unlockAudioOnFirstTouch = () => {
       playAudioSafe();
-	  window.removeEventListener('pointerdown', unlockAudioOnFirstTouch);
-      window.removeEventListener('touchstart', unlockAudioOnFirstTouch);
-	};
-	window.addEventListener('pointerdown', unlockAudioOnFirstTouch, { once: true });
-	window.addEventListener('touchstart', unlockAudioOnFirstTouch, { once: true });
+
+      const unlockAudioOnFirstTouch = () => {
+        playAudioSafe();
+        window.removeEventListener('pointerdown', unlockAudioOnFirstTouch);
+        window.removeEventListener('touchstart', unlockAudioOnFirstTouch);
+      };
+      window.addEventListener('pointerdown', unlockAudioOnFirstTouch, { once: true });
+      window.addEventListener('touchstart', unlockAudioOnFirstTouch, { once: true });
+
+      /* =========================================
+         7. SCROLL REVEAL & AMBIENT GOLD DUST
+         ========================================= */
+      function initScrollObserver() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-section').forEach(el => observer.observe(el));
+      }
+
+      function startAmbientDust() {
+        const dustCanvas = document.getElementById('ambient-dust');
+        const dCtx = dustCanvas.getContext('2d');
+        dustCanvas.classList.add('active');
+
+        const resizeDust = () => {
+          dustCanvas.width = dustCanvas.offsetWidth;
+          dustCanvas.height = window.innerHeight;
+        };
+        resizeDust();
+        window.addEventListener('resize', resizeDust, { passive: true });
+
+        const motes = Array.from({ length: 18 }, () => ({
+          x: Math.random() * dustCanvas.width,
+          y: Math.random() * dustCanvas.height,
+          r: Math.random() * 1.7 + 0.6,
+          vy: -(Math.random() * 0.25 + 0.08),
+          vx: (Math.random() - 0.5) * 0.15,
+          alpha: Math.random() * 0.45 + 0.2
+        }));
+
+        let dustRaf = null;
+        function animateDust() {
+          if (document.hidden) {
+            dustRaf = null;
+            return;
+          }
+          dCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+          for (const m of motes) {
+            m.x += m.vx;
+            m.y += m.vy;
+            if (m.y < -5) { m.y = dustCanvas.height + 5; m.x = Math.random() * dustCanvas.width; }
+            if (m.x < 0) m.x = dustCanvas.width;
+            if (m.x > dustCanvas.width) m.x = 0;
+
+            dCtx.beginPath();
+            dCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            dCtx.fillStyle = `rgba(197, 164, 112, ${m.alpha})`;
+            dCtx.fill();
+          }
+          dustRaf = requestAnimationFrame(animateDust);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && !dustRaf) animateDust();
+        });
+
+        animateDust();
+      }
+    });
   </script>
 </body>
 </html>
