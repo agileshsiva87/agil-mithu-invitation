@@ -885,6 +885,59 @@
       letter-spacing: 0.3px;
     }
 
+    .entry-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+
+    .entry-title-row .entry-title {
+      margin-bottom: 0;
+    }
+
+    .info-icon-btn {
+      border: none;
+      background: transparent;
+      color: #a38452;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      vertical-align: super;
+      transform: translateY(-2px);
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+
+    .info-icon-btn:active {
+      transform: translateY(-2px) scale(0.9);
+    }
+
+    .info-icon-btn.is-active {
+      color: var(--btn-green);
+    }
+
+    .entry-info-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #faf5ee;
+      border-left: 3px solid var(--gold-rich);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: #55463a;
+    }
+
+    .entry-info-box.is-open {
+      display: block;
+    }
+
     /* Venue & Map */
     .venue-center {
       text-align: center;
@@ -1131,19 +1184,37 @@
       <!-- Program Timeline -->
       <div class="section-header-title reveal-section">Program Timeline</div>
 
-	  <div class="card-entry reveal-section">
-        <h3 class="entry-title">Engagement</h3>
+      <div class="card-entry reveal-section">
+        <div class="entry-title-row">
+          <h3 class="entry-title">Nichayathartham(Engagement)</h3>
+          <button type="button" class="info-icon-btn" aria-label="About Engagement" onclick="toggleEventInfo(this, 'info-engagement')">i</button>
+        </div>
         <div class="entry-time">Thursday, 11th March 2027 &bull; 7:35 AM – 8:30 AM</div>
+        <div class="entry-info-box" id="info-engagement">
+          The official "locked it in" moment. Both families swap thambulam plates, and blessings, while the community elders (Arumaikaarar) and maternal uncles seal the deal and announce the big day.
+        </div>
       </div>
 
       <div class="card-entry reveal-section">
-        <h3 class="entry-title">Reception</h3>
+        <div class="entry-title-row">
+          <h3 class="entry-title">Reception</h3>
+          <button type="button" class="info-icon-btn" aria-label="About Reception" onclick="toggleEventInfo(this, 'info-reception')">i</button>
+        </div>
         <div class="entry-time">Thursday, 11th March 2027 &bull; 6:00 PM – 9:00 PM</div>
+        <div class="entry-info-box" id="info-reception">
+          The ultimate celebration night—think zero strict rituals, plenty of photos, and a grand feast where everyone shows up to dress up, mingle, and toast the couple.
+        </div>
       </div>
 
       <div class="card-entry reveal-section">
-        <h3 class="entry-title">Muhurtham</h3>
+        <div class="entry-title-row">
+          <h3 class="entry-title">Muhurtham(The Wedding Ceremony)</h3>
+          <button type="button" class="info-icon-btn" aria-label="About Muhurtham" onclick="toggleEventInfo(this, 'info-muhurtham')">i</button>
+        </div>
         <div class="entry-time">Friday, 12th March 2027 &bull; 6:00 AM – 7:00 AM</div>
+        <div class="entry-info-box" id="info-muhurtham">
+          The main event at the most auspicious hour. Guided by the Arumaikaarar, the groom ties the sacred Thaali around the bride’s neck amidst live nadaswaram music, flower showers, and blessings from all sides.
+        </div>
       </div>
 
       <!-- Venue & Location -->
@@ -1651,6 +1722,16 @@
         animateDust();
       }
     });
+
+    window.toggleEventInfo = function(btn, targetId) {
+      const box = document.getElementById(targetId);
+      if (!box) return;
+      if (navigator.vibrate) {
+        try { navigator.vibrate(6); } catch (_) {}
+      }
+      const isOpen = box.classList.toggle('is-open');
+      btn.classList.toggle('is-active', isOpen);
+    };
   </script>
 </body>
 </html>
