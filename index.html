@@ -431,20 +431,24 @@
     .hero-blessing-quote {
       font-family: var(--font-headline);
       font-style: italic;
-      font-size: clamp(0.73rem, 2.2vw, 0.82rem);
-      line-height: 1.5;
+      /* Slightly smaller on narrow phones so no fixed line wraps. */
+      font-size: clamp(0.62rem, 2.2vw, 0.82rem);
+      line-height: 1.6;
       color: #55463a;
       padding: 0 2px;
       letter-spacing: 0.12px;
       margin-top: 12px;
       margin-bottom: 18px;
       width: 100%;
+      text-align: center;
     }
 
     .quote-triangle-line {
       display: block;
+      width: 100%;
       margin: 0 auto;
       text-align: center;
+      white-space: nowrap;
     }
 
     .hero-ring-wrap {
@@ -1037,7 +1041,11 @@
               <div class="couple-title-bride">Miruthula</div>
             </div>
             <p class="hero-blessing-quote" id="hero-blessing-quote">
-              With the blessings of the Almighty, our ancestors, and our beloved families, we joyfully invite you to celebrate our union as we begin this sacred lifelong journey of love, faith, and companionship
+              <span class="quote-triangle-line">With the blessings of the Almighty, our ancestors,</span>
+              <span class="quote-triangle-line">and our beloved families, we joyfully invite you</span>
+              <span class="quote-triangle-line">to celebrate our union as we begin this</span>
+              <span class="quote-triangle-line">sacred lifelong journey of love,</span>
+              <span class="quote-triangle-line">faith, and companionship</span>
             </p>
           </div>
         </div>
@@ -1207,75 +1215,10 @@
       };
 
       /* =========================================
-         0. DYNAMIC INVERTED-TRIANGLE QUOTE FORMATTER
+         0. QUOTE TRIANGLE
+         The five quote lines are written directly in the HTML
+         so they remain in the intended shape on every screen.
          ========================================= */
-      const quoteEl = document.getElementById('hero-blessing-quote');
-	  const rawQuoteText = quoteEl ? quoteEl.textContent.trim().replace(/\s+/g, ' ') : '';
-
-	function formatQuoteAsTriangle() {
-	  if (!quoteEl || !rawQuoteText) return;
-
-	  const width = quoteEl.clientWidth;
-	  if (!width) return;
-
-	  const style = getComputedStyle(quoteEl);
-	  const canvas = document.createElement('canvas');
-	  const ctx = canvas.getContext('2d');
-
-	  ctx.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-
-	  const words = rawQuoteText.split(' ');
-
-	  // Five progressively shorter lines
-	  const ratios = [1, 0.88, 0.76, 0.64, 0.52];
-
-	  const lines = [];
-	  let index = 0;
-
-	  for (let i = 0; i < ratios.length; i++) {
-
-		const targetWidth = width * ratios[i];
-
-		let line = words[index++];
-
-		const remainingLines = ratios.length - i - 1;
-
-		while (index < words.length - remainingLines) {
-
-		  const candidate = line + ' ' + words[index];
-
-		  if (ctx.measureText(candidate).width <= targetWidth) {
-			line = candidate;
-			index++;
-		  } else {
-			break;
-		  }
-		}
-
-		lines.push(line);
-	  }
-
-	  // Add any remaining words to the final line
-	  if (index < words.length) {
-		lines[lines.length - 1] += ' ' + words.slice(index).join(' ');
-	  }
-
-	  quoteEl.innerHTML = lines
-		.map(line =>
-		  `<span class="quote-triangle-line">${line}</span>`
-		)
-		.join('');
-	}
-
-	if (document.fonts && document.fonts.ready) {
-	  document.fonts.ready.then(formatQuoteAsTriangle);
-	} else {
-	  formatQuoteAsTriangle();
-	}
-
-	window.addEventListener('resize', formatQuoteAsTriangle, {
-	  passive: true
-	});
 
       /* =========================================
          1. GPU-ACCELERATED ZIPPER ENGINE
