@@ -431,12 +431,11 @@
     .hero-blessing-quote {
       font-family: var(--font-headline);
       font-style: italic;
-      /* Slightly smaller on narrow phones so no fixed line wraps. */
-      font-size: clamp(0.62rem, 2.2vw, 0.82rem);
-      line-height: 1.6;
+      font-size: clamp(0.58rem, 2.0vw, 0.82rem);
+      line-height: 1.55;
       color: #55463a;
       padding: 0 2px;
-      letter-spacing: 0.12px;
+      letter-spacing: 0.08px;
       margin-top: 12px;
       margin-bottom: 18px;
       width: 100%;
@@ -445,10 +444,12 @@
 
     .quote-triangle-line {
       display: block;
-      width: 100%;
+      width: max-content;
+      max-width: 100%;
       margin: 0 auto;
       text-align: center;
       white-space: nowrap;
+      font-size: inherit;
     }
 
     .hero-ring-wrap {
@@ -1216,8 +1217,7 @@
 
       /* =========================================
          0. QUOTE TRIANGLE
-         The five quote lines are written directly in the HTML
-         so they remain in the intended shape on every screen.
+         Lines are fixed in the HTML for predictable mobile layout.
          ========================================= */
 
       /* =========================================
