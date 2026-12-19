@@ -1224,8 +1224,8 @@
         const words = rawQuoteText.split(' ');
         const totalWidth = measurer.measureText(rawQuoteText).width;
 
-        // 4-line inverted triangle proportions (sum ≈ 3.12x so lines taper smoothly)
-        const weights = [1.0, 0.88, 0.72, 0.56];
+        // 4-line inverted triangle proportions (slightly less aggressive taper on mobile)
+        const weights = [1.0, 0.9, 0.8, 0.68];
         const weightSum = weights.reduce((a, b) => a + b, 0);
         const lines = [];
         let idx = 0;
@@ -1252,13 +1252,27 @@
           lines.push(line);
         }
 
-        // Guard against a single-word last line
-        if (lines.length >= 2) {
-          const lastWords = lines[lines.length - 1].split(' ');
-          const prevWords = lines[lines.length - 2].split(' ');
-          if (lastWords.length === 1 && prevWords.length > 2) {
-            lines[lines.length - 1] = `${prevWords.pop()} ${lastWords[0]}`;
-            lines[lines.length - 2] = prevWords.join(' ');
+        // Prevent any single-word line (like "our") from sitting alone
+        for (let i = 0; i < lines.length; i++) {
+          const parts = lines[i].trim().split(/\s+/);
+          if (parts.length !== 1) continue;
+
+          if (i < lines.length - 1) {
+            const nextParts = lines[i + 1].trim().split(/\s+/);
+            if (nextParts.length > 1) {
+              const candidate = `${parts[0]} ${nextParts[0]}`;
+              if (measurer.measureText(candidate).width <= containerW * 0.96) {
+                lines[i] = candidate;
+                lines[i + 1] = nextParts.slice(1).join(' ');
+                continue;
+              }
+            }
+          }
+
+          if (i > 0) {
+            lines[i - 1] = `${lines[i - 1]} ${parts[0]}`;
+            lines.splice(i, 1);
+            i--;
           }
         }
 
