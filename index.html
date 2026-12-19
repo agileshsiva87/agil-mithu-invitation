@@ -1210,69 +1210,72 @@
          0. DYNAMIC INVERTED-TRIANGLE QUOTE FORMATTER
          ========================================= */
       const quoteEl = document.getElementById('hero-blessing-quote');
-      const rawQuoteText = quoteEl ? quoteEl.textContent.trim().replace(/\s+/g, ' ') : '';
+	  const rawQuoteText = quoteEl ? quoteEl.textContent.trim().replace(/\s+/g, ' ') : '';
 
-      function formatQuoteAsTriangle() {
-        if (!quoteEl || !rawQuoteText) return;
-        const containerW = quoteEl.getBoundingClientRect().width;
-        if (containerW <= 0) return;
+	function formatQuoteAsTriangle() {
+	  if (!quoteEl || !rawQuoteText) return;
 
-        const style = window.getComputedStyle(quoteEl);
-        const measurer = document.createElement('canvas').getContext('2d');
-        measurer.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+	  const width = quoteEl.clientWidth;
+	  if (!width) return;
 
-        const words = rawQuoteText.split(' ');
-        const totalWidth = measurer.measureText(rawQuoteText).width;
+	  const style = getComputedStyle(quoteEl);
+	  const canvas = document.createElement('canvas');
+	  const ctx = canvas.getContext('2d');
 
-        // 4-line inverted triangle proportions (sum ≈ 3.12x so lines taper smoothly)
-        const weights = [1.0, 0.88, 0.72, 0.56];
-        const weightSum = weights.reduce((a, b) => a + b, 0);
-        const lines = [];
-        let idx = 0;
+	  ctx.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
 
-        for (let i = 0; i < weights.length && idx < words.length; i++) {
-          if (i === weights.length - 1) {
-            lines.push(words.slice(idx).join(' '));
-            break;
-          }
+	  const words = rawQuoteText.split(' ');
 
-          const targetW = totalWidth * (weights[i] / weightSum);
-          let line = words[idx++];
-          while (idx < words.length - (weights.length - 1 - i)) {
-            const next = `${line} ${words[idx]}`;
-            const currDiff = Math.abs(measurer.measureText(line).width - targetW);
-            const nextDiff = Math.abs(measurer.measureText(next).width - targetW);
-            if (nextDiff <= currDiff) {
-              line = next;
-              idx++;
-            } else {
-              break;
-            }
-          }
-          lines.push(line);
-        }
+	  // Five progressively shorter lines
+	  const ratios = [1, 0.88, 0.76, 0.64, 0.52];
 
-        // Guard against a single-word last line
-        if (lines.length >= 2) {
-          const lastWords = lines[lines.length - 1].split(' ');
-          const prevWords = lines[lines.length - 2].split(' ');
-          if (lastWords.length === 1 && prevWords.length > 2) {
-            lines[lines.length - 1] = `${prevWords.pop()} ${lastWords[0]}`;
-            lines[lines.length - 2] = prevWords.join(' ');
-          }
-        }
+	  const lines = [];
+	  let index = 0;
 
-        quoteEl.innerHTML = lines
-          .map(line => `<span class="quote-triangle-line">${line}</span>`)
-          .join('');
-      }
+	  for (let i = 0; i < ratios.length; i++) {
 
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(formatQuoteAsTriangle);
-      } else {
-        formatQuoteAsTriangle();
-      }
-      window.addEventListener('resize', formatQuoteAsTriangle, { passive: true });
+		const targetWidth = width * ratios[i];
+
+		let line = words[index++];
+
+		const remainingLines = ratios.length - i - 1;
+
+		while (index < words.length - remainingLines) {
+
+		  const candidate = line + ' ' + words[index];
+
+		  if (ctx.measureText(candidate).width <= targetWidth) {
+			line = candidate;
+			index++;
+		  } else {
+			break;
+		  }
+		}
+
+		lines.push(line);
+	  }
+
+	  // Add any remaining words to the final line
+	  if (index < words.length) {
+		lines[lines.length - 1] += ' ' + words.slice(index).join(' ');
+	  }
+
+	  quoteEl.innerHTML = lines
+		.map(line =>
+		  `<span class="quote-triangle-line">${line}</span>`
+		)
+		.join('');
+	}
+
+	if (document.fonts && document.fonts.ready) {
+	  document.fonts.ready.then(formatQuoteAsTriangle);
+	} else {
+	  formatQuoteAsTriangle();
+	}
+
+	window.addEventListener('resize', formatQuoteAsTriangle, {
+	  passive: true
+	});
 
       /* =========================================
          1. GPU-ACCELERATED ZIPPER ENGINE
