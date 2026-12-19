@@ -143,12 +143,35 @@
     .curtain-left::after { right: 12px; }
     .curtain-right::after { left: 12px; }
 
-    .teeth-left, .teeth-right, .zipper-closed-teeth, .slider-head-box, .slider-pull-charm {
-      display: none;
+    .teeth-left, .teeth-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 7px;
+      background: repeating-linear-gradient(to bottom, #fff6e2 0px, #d9b579 2px, #705329 3px, #473419 6px);
+      z-index: 6;
     }
+    .teeth-left { right: -1px; }
+    .teeth-right { left: -1px; }
 
-    .zipper-closed-teeth.is-hidden {
-      opacity: 0;
+    .zipper-closed-teeth {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      left: 50%;
+      transform: translate3d(-50%, 25%, 0);
+      background: repeating-linear-gradient(
+        to bottom,
+        #fff7e5 0px,
+        #e0be84 2px,
+        #8c6b3a 3px,
+        #523d1e 5px,
+        #fff7e5 6px
+      );
+      box-shadow: 0 2px 12px rgba(0,0,0,0.45);
+      z-index: 6;
+      will-change: transform;
     }
 
     .zipper-runner {
@@ -159,19 +182,19 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      cursor: pointer;
+      cursor: grab;
       z-index: 20;
       user-select: none;
       touch-action: none;
       will-change: transform;
     }
 
-    .zipper-runner:active { cursor: pointer; }
+    .zipper-runner:active { cursor: grabbing; }
 
     .zipper-round-wrap {
       position: relative;
-      width: 124px;
-      height: 124px;
+      width: 162px;
+      height: 162px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -198,11 +221,11 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      width: 106px;
+      width: 140px;
     }
 
     .medallion-crest {
-      font-size: 0.95rem;
+      font-size: 1.15rem;
       color: #9c7849;
       line-height: 1;
       margin-bottom: 2px;
@@ -210,17 +233,17 @@
 
     .medallion-names {
       font-family: var(--font-caps);
-      font-size: 1.05rem;
+      font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: 3px;
+      letter-spacing: 4px;
       color: #38291c;
       line-height: 1.1;
     }
 
     .medallion-sub {
       font-family: var(--font-sans);
-      font-size: 0.44rem;
-      letter-spacing: 2px;
+      font-size: 0.54rem;
+      letter-spacing: 3px;
       text-transform: uppercase;
       color: #856f59;
       margin-top: 4px;
@@ -327,7 +350,7 @@
     .reveal-section {
       opacity: 0;
       transform: translate3d(0, 16px, 0);
-      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
@@ -353,10 +376,10 @@
 
     .hero-safe-corridor {
       position: absolute;
-      top: 21.5%;
-      bottom: 40%;
-      left: 11%;
-      right: 11%;
+      top: 24%;
+      bottom: 32%;
+      left: 14%;
+      right: 14%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -367,7 +390,7 @@
     .reveal-text-group {
       opacity: 0;
       transform: translate3d(0, 10px, 0);
-      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
       width: 100%;
       height: 100%;
       display: flex;
@@ -390,15 +413,13 @@
       letter-spacing: 2px;
       color: #63574c;
       line-height: 1.15;
-      margin-top: 14px;
     }
 
     .names-boxed-group {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      margin: 0;
+      margin: 2px 0;
     }
 
     .couple-title-groom, .couple-title-bride {
@@ -412,75 +433,49 @@
       -webkit-text-fill-color: transparent;
       display: inline-block;
       text-transform: capitalize;
-      margin: 0;
-    }
-
-    .couple-title-bride {
-      margin-top: -6px;
     }
 
     .hero-ampersand {
       font-family: var(--font-script);
       font-size: clamp(2.1rem, 6.8vw, 2.7rem);
       color: var(--gold-rich);
-      margin: 0;
+      margin: -4px 0 -2px;
       display: block;
-      line-height: 0.82;
+      line-height: 0.9;
+    }
+
+    .family-parents-box {
+      font-family: var(--font-sans);
+      font-size: clamp(0.64rem, 2vw, 0.74rem);
+      line-height: 1.5;
+      color: var(--text-muted);
+      border-top: 1px dashed #e2d2c1;
+      border-bottom: 1px dashed #e2d2c1;
+      padding: 5px 8px;
+      width: 100%;
+      letter-spacing: 0.2px;
+    }
+
+    .family-parents-box strong {
+      color: var(--text-dark);
+      font-weight: 600;
     }
 
     .hero-blessing-quote {
       font-family: var(--font-headline);
       font-style: italic;
-      font-size: clamp(0.73rem, 2.2vw, 0.82rem);
-      line-height: 1.5;
+      font-size: clamp(0.74rem, 2.3vw, 0.85rem);
+      line-height: 1.55;
       color: #55463a;
-      padding: 0 2px;
-      letter-spacing: 0.12px;
-      margin-top: 12px;
-      margin-bottom: 18px;
-      width: 100%;
-    }
-
-    .quote-triangle-line {
-      display: block;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .hero-ring-wrap {
-      position: absolute;
-      left: 50%;
-      top: 59%;
-      transform: translateX(-50%);
-      width: 34%;
-      max-width: 150px;
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0;
-      transition: opacity 0.4s ease 0.08s;
-    }
-
-    .hero-ring-wrap.revealed {
-      opacity: 1;
-    }
-
-    .hero-ring-wrap img {
-      width: 100%;
-      height: auto;
-      display: block;
+      padding: 0 4px;
+      letter-spacing: 0.15px;
     }
 
     /* =========================================
        SCRATCH-TO-REVEAL SECTION
        ========================================= */
     .scratch-card {
-      background-color: #fcf9f3;
-      background-image:
-        linear-gradient(180deg, rgba(252, 249, 243, 0.35) 0%, rgba(250, 245, 238, 0.52) 100%),
-        url("scratch-bg.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      background: #ffffff;
       margin: 20px 16px;
       padding: 24px 18px 22px;
       border-radius: 20px;
@@ -1016,7 +1011,7 @@
         <div class="slider-pull-charm"></div>
 
         <div class="badge-pill-hint">
-          <span>Tap to open</span>
+          <span>Tap or drag down to open</span>
         </div>
       </div>
     </div>
@@ -1029,20 +1024,23 @@
       <div class="hero-arch-container">
         <div class="hero-safe-corridor">
           <div class="reveal-text-group" id="reveal-text-group">
-            <div class="hero-lead">We are getting married</div>
+            <div class="hero-lead">We're getting married</div>
 
             <div class="names-boxed-group">
               <div class="couple-title-groom">Agileshwaran</div>
               <span class="hero-ampersand">&</span>
               <div class="couple-title-bride">Miruthula</div>
             </div>
-            <p class="hero-blessing-quote" id="hero-blessing-quote">
-              With the blessings of the Almighty, our ancestors, and our beloved families, we joyfully invite you to celebrate our union as we begin this sacred lifelong journey of love, faith, and companionship
+
+            <div class="family-parents-box">
+              <div><strong>Groom:</strong> S/o Sivanandam & Vijayalakshmi</div>
+              <div style="margin-top: 2px;"><strong>Bride:</strong> D/o Mohanasundaram & Selvi</div>
+            </div>
+
+            <p class="hero-blessing-quote">
+              "With the blessings of the Almighty, our ancestors, and our beloved families, we joyfully invite you to celebrate our union as we begin this sacred lifelong journey of love, faith, and companionship."
             </p>
           </div>
-        </div>
-        <div class="hero-ring-wrap" id="hero-ring-wrap">
-          <img src="ring-exchange.png" alt="Ring exchange illustration">
         </div>
       </div>
 
@@ -1059,7 +1057,7 @@
           <div class="heart-revealed-layer">
             <div class="heart-top-filigree">❦</div>
             <div class="sub-forever">Our forever begins</div>
-            <div class="dates-val">12</div>
+            <div class="dates-val">11 & 12</div>
             <div class="month-val">MARCH</div>
             <div class="year-val">2027</div>
             <div class="heart-bottom-filigree">❦</div>
@@ -1083,7 +1081,7 @@
                 <path d="M20 8.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8.5l8 5 8-5Zm-8 2.65L4.4 6.4 12 2l7.6 4.4-7.6 4.75ZM8.5 7.25h7v1.2h-7v-1.2Zm0 2.2h5v1.2h-5v-1.2Z"/>
               </svg>
               <div class="envelope-open-script">Open</div>
-              <div class="envelope-open-sub">A Quote to Learn</div>
+              <div class="envelope-open-sub">A Message For You</div>
             </div>
 
             <!-- Revealed Tamil Poem & Translation -->
@@ -1130,11 +1128,6 @@
 
       <!-- Program Timeline -->
       <div class="section-header-title reveal-section">Program Timeline</div>
-
-	  <div class="card-entry reveal-section">
-        <h3 class="entry-title">Engagement</h3>
-        <div class="entry-time">Thursday, 11th March 2027 &bull; 7:35 AM – 8:30 AM</div>
-      </div>
 
       <div class="card-entry reveal-section">
         <h3 class="entry-title">Reception</h3>
@@ -1207,77 +1200,6 @@
       };
 
       /* =========================================
-         0. DYNAMIC INVERTED-TRIANGLE QUOTE FORMATTER
-         ========================================= */
-      const quoteEl = document.getElementById('hero-blessing-quote');
-	  const rawQuoteText = quoteEl ? quoteEl.textContent.trim().replace(/\s+/g, ' ') : '';
-
-	function formatQuoteAsTriangle() {
-	  if (!quoteEl || !rawQuoteText) return;
-
-	  const width = quoteEl.clientWidth;
-	  if (!width) return;
-
-	  const style = getComputedStyle(quoteEl);
-	  const canvas = document.createElement('canvas');
-	  const ctx = canvas.getContext('2d');
-
-	  ctx.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-
-	  const words = rawQuoteText.split(' ');
-
-	  // Five progressively shorter lines
-	  const ratios = [1, 0.88, 0.76, 0.64, 0.52];
-
-	  const lines = [];
-	  let index = 0;
-
-	  for (let i = 0; i < ratios.length; i++) {
-
-		const targetWidth = width * ratios[i];
-
-		let line = words[index++];
-
-		const remainingLines = ratios.length - i - 1;
-
-		while (index < words.length - remainingLines) {
-
-		  const candidate = line + ' ' + words[index];
-
-		  if (ctx.measureText(candidate).width <= targetWidth) {
-			line = candidate;
-			index++;
-		  } else {
-			break;
-		  }
-		}
-
-		lines.push(line);
-	  }
-
-	  // Add any remaining words to the final line
-	  if (index < words.length) {
-		lines[lines.length - 1] += ' ' + words.slice(index).join(' ');
-	  }
-
-	  quoteEl.innerHTML = lines
-		.map(line =>
-		  `<span class="quote-triangle-line">${line}</span>`
-		)
-		.join('');
-	}
-
-	if (document.fonts && document.fonts.ready) {
-	  document.fonts.ready.then(formatQuoteAsTriangle);
-	} else {
-	  formatQuoteAsTriangle();
-	}
-
-	window.addEventListener('resize', formatQuoteAsTriangle, {
-	  passive: true
-	});
-
-      /* =========================================
          1. GPU-ACCELERATED ZIPPER ENGINE
          ========================================= */
       const runner = document.getElementById('zipper-runner');
@@ -1291,14 +1213,19 @@
       const startPercent = 25;
       const endPercent = 95;
       let isUnzipped = false;
+      let isDragging = false;
+      let startY = 0;
+      let currentDragY = 0;
       let currentProgress = 0;
       let rafPending = false;
+      let lastHapticStep = 0;
 
       function renderUnzipFrame() {
         rafPending = false;
         const currentPos = startPercent + (endPercent - startPercent) * currentProgress;
 
         runner.style.transform = `translate3d(-50%, ${currentPos}vh, 0)`;
+        closedTeeth.style.transform = `translate3d(-50%, ${currentPos}%, 0)`;
 
         const slideOutX = currentProgress * 102;
         const skewDeg = currentProgress * 7;
@@ -1308,6 +1235,11 @@
 
       function scheduleUnzipRender(progress) {
         currentProgress = progress;
+        const step = Math.floor(progress * 10);
+        if (step !== lastHapticStep) {
+          lastHapticStep = step;
+          pulseHaptic(6);
+        }
         if (!rafPending) {
           rafPending = true;
           requestAnimationFrame(renderUnzipFrame);
@@ -1323,13 +1255,13 @@
         const animState = { p: currentProgress };
         gsap.to(animState, {
           p: 1,
-          duration: 1.25,
-          ease: "power2.inOut",
+          duration: 0.72,
+          ease: "power3.out",
           onUpdate: () => scheduleUnzipRender(animState.p),
           onComplete: () => {
             gsap.to(pageZipper, {
               opacity: 0,
-              duration: 0.45,
+              duration: 0.28,
               onComplete: () => {
                 pageZipper.style.display = 'none';
                 document.documentElement.classList.add('unzipped-page');
@@ -1337,9 +1269,7 @@
                 phoneContainer.classList.add('unzipped-page');
 
                 requestAnimationFrame(() => {
-                  formatQuoteAsTriangle();
                   revealTextGroup.classList.add('revealed');
-                  document.getElementById('hero-ring-wrap')?.classList.add('revealed');
                 });
 
                 initHeart();
@@ -1351,8 +1281,46 @@
         });
       }
 
+      function resetZipper() {
+        const animState = { p: currentProgress };
+        gsap.to(animState, {
+          p: 0,
+          duration: 0.35,
+          ease: "power2.out",
+          onUpdate: () => scheduleUnzipRender(animState.p)
+        });
+      }
+
+      runner.addEventListener('pointerdown', (e) => {
+        if (isUnzipped) return;
+        isDragging = true;
+        startY = e.clientY;
+        currentDragY = 0;
+        pulseHaptic(10);
+        runner.setPointerCapture(e.pointerId);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging || isUnzipped) return;
+        const deltaY = e.clientY - startY;
+        const totalH = window.innerHeight * 0.65;
+        const progress = Math.max(0, Math.min(1, deltaY / totalH));
+        currentDragY = deltaY;
+        scheduleUnzipRender(progress);
+      }, { passive: true });
+
+      window.addEventListener('pointerup', () => {
+        if (!isDragging || isUnzipped) return;
+        isDragging = false;
+        if (currentDragY > 85) {
+          completeUnzip();
+        } else {
+          resetZipper();
+        }
+      });
+
       runner.addEventListener('click', () => {
-        if (!isUnzipped) {
+        if (!isUnzipped && Math.abs(currentDragY) < 12) {
           completeUnzip();
         }
       });
